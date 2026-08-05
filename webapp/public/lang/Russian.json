@@ -1,0 +1,53 @@
+{
+    "choosing_yourself": {
+        "main": "Выберите себя",
+        "explanation": "Это используется для некоторых функций.",
+        "warning": "Пожалуйста, выберите <b>СЕБЯ</b>!"
+    },
+    "settings": {
+        "button": "Настройки",
+        "title": "Настройки радара",
+        "map_brightness": "Яркость карты",
+        "player_dot_size": "Размер точек игроков",
+        "bomb_size": "Размер бомбы",
+        "increase_player_contrast": "Увеличить контраст игроков",
+        "show_only_enemies": "Показывать только врагов",
+        "enemy_names": "Имена врагов",
+        "ally_names": "Имена союзников",
+        "follow_yourself": "Следовать за собой",
+        "follow_yourself_rotation": "Следовать за поворотом",
+        "view_player_cones": "Показывать конусы обзора",
+        "show_grenades": "Показывать гранаты",
+        "show_grenades_color": "Цвет гранат",
+        "show_greandes_size": "Размер гранат",
+        "show_dropped_weapons": "Показывать упавшее оружие",
+        "show_dropped_weapons_lighter": "Использовать светлый цвет",
+        "show_dropped_weapons_ignore_grenades": "Игнорировать гранаты",
+        "show_dropped_weapons_size": "Размер оружия",
+        "language": "Язык",
+        "theme_color_text": "Цвет темы",
+        "theme_colors": {
+            "default": "По умолчанию",
+            "white": "Белый",
+            "light_blue": "Светло-синий",
+            "dark_blue": "Темно-синий",
+            "purple": "Фиолетовый",
+            "red": "Красный",
+            "orange": "Оранжевый",
+            "yellow": "Желтый",
+            "green": "Зеленый",
+            "light_green": "Светло-зеленый",
+            "pink": "Розовый"
+        },
+        "choose_yourself_again_button": "Выбрать себя снова"
+    },
+    "bomb_timer": {
+        "lethal": "СМЕРТЕЛЬНО"
+    },
+    "radar_messages": {
+        "public_ip_not_set": ["Требуется публичный IP адрес! Обнаруженный IP (", ") является приватным/локальным"],
+        "websocket_connection_failed": ["Подключение WebSocket к '", "' не удалось. Проверьте IP адрес и попробуйте снова."],
+        "unsupported_map": "Текущая карта не поддерживается.",
+        "connected": "Подключено! Ожидайте пока хост зайдет в матч."
+    }
+}

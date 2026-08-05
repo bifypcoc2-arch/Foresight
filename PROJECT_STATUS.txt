@@ -1,0 +1,224 @@
+==============================================
+CS2 WEB RADAR - PROJECT STATUS & INFO
+==============================================
+Останнє оновлення: 2026-07-05 20:48
+
+==============================================
+1. ЩО ЦЕ ЗА ПРОЄКТ
+==============================================
+Веб-радар для CS2 що показує позиції гравців в реальному часі на веб-інтерфейсі.
+Використовується на приватному/власному сервері для тестування та навчання.
+
+Архітектура:
+- ForesightLauncher.exe: читає пам'ять CS2 та відправляє дані через WebSocket
+- WebSocket сервер (Node.js): приймає дані від ForesightLauncher на порту 22006
+- Веб-інтерфейс (React): відображає радар у браузері
+
+==============================================
+2. ВИПРАВЛЕНІ ПРОБЛЕМИ (СЕСІЯ 2026-07-05)
+==============================================
+
+ПРОБЛЕМА #1: WebSocket path mismatch
+- Фронтенд підключався до /cs2_webradar
+- Сервер слухав на /foresight
+- ВИПРАВЛЕНО: змінено webapp/src/app.jsx:15 з /cs2_webradar на /foresight
+
+ПРОБЛЕМА #2: Invalid IP addresses в config.json
+- Config мав placeholder адреси: "192.168.x.x" та "x.x.x.x"
+- ForesightLauncher не міг підключитися до WebSocket (310+ failed attempts у WR_Log.txt)
+- ВИПРАВЛЕНО: config.json тепер має валідні адреси:
+  {
+    "m_use_localhost": true,
+    "m_local_ip": "127.0.0.1",
+    "m_public_ip": "127.0.0.1",
+    "debug": false
+  }
+
+ПРОБЛЕМА #3: Відсутній WebSocket import у production-server.js
+- ВИПРАВЛЕНО: додано "import WebSocket from 'ws';" (line 4)
+
+==============================================
+3. ПОТОЧНА КОНФІГУРАЦІЯ
+==============================================
+
+WebSocket Server:
+- Порт: 22006
+- Шлях: /foresight
+- Файл: webapp/ws/app.js
+- Підключення: ws://127.0.0.1:22006/foresight
+
+Vite Dev Server:
+- Порт: 5175 (auto-detected, може змінюватися)
+- URL: http://localhost:5175
+- Проксі: /foresight → ws://localhost:22006
+
+Production Server:
+- Порт: 3000
+- URL: http://localhost:3000
+- Файл: webapp/production-server.js
+
+==============================================
+4. ЯК ЗАПУСТИТИ
+==============================================
+
+ВАРІАНТ 1: Development Mode (рекомендовано для дебагу)
+1. Відкрийте термінал у папці webapp
+2. Запустіть: npm run dev
+3. Відкрийте браузер: http://localhost:5175
+4. Запустіть ForesightLauncher.exe
+5. Запустіть CS2 та зайдіть у матч
+
+ВАРІАНТ 2: Portable Mode (все в одному)
+1. Запустіть: launch-foresight-portable.bat
+2. Відкриється браузер автоматично
+
+ВАРІАНТ 3: Production Mode
+1. У папці webapp запустіть: npm run build
+2. Запустіть: node production-server.js
+3. Відкрийте браузер: http://localhost:3000
+4. Запустіть ForesightLauncher.exe
+5. Запустіть CS2 та зайдіть у матч
+
+==============================================
+5. СТРУКТУРА ПРОЄКТУ
+==============================================
+
+C:\Users\Bohdan\Documents\my projects\1\project cs 2\radarhack demo study\
+│
+├── ForesightLauncher.exe (53MB) - головний executable що читає пам'ять CS2
+├── config.json - налаштування IP адрес для підключення
+├── WR_Log.txt - лог файл ForesightLauncher (для дебагу)
+│
+├── webapp/
+│   ├── src/
+│   │   └── app.jsx - React фронтенд (WebSocket клієнт)
+│   ├── dist/ - зібраний production build
+│   ├── ws/
+│   │   └── app.js - WebSocket сервер (порт 22006, шлях /foresight)
+│   ├── server.js - старий dev сервер (НЕ ВИКОРИСТОВУЄТЬСЯ)
+│   ├── production-server.js - production сервер на порту 3000
+│   ├── vite.config.js - Vite конфігурація з proxy для /foresight
+│   └── package.json - npm dependencies
+│
+├── usermode/
+│   ├── src/ - C++ код для читання пам'яті CS2
+│   ├── cs2_webradar.sln - Visual Studio solution
+│   └── release/ - compiled binaries (може бути порожньо)
+│
+└── launcher/ - додаткові launcher компоненти
+
+==============================================
+6. ДІАГНОСТИКА ПРОБЛЕМ
+==============================================
+
+"Waiting for match data..." на веб-інтерфейсі:
+- Перевірте чи запущений ForesightLauncher.exe
+- Перевірте WR_Log.txt на наявність "websocket connection attempt failed"
+- Якщо бачите failed attempts - перевірте config.json (має бути 127.0.0.1)
+- Перевірте чи запущена CS2 (tasklist | findstr cs2.exe)
+- Перевірте чи WebSocket сервер працює: netstat -ano | findstr :22006
+
+Порт 22006 вже зайнятий:
+- WebSocket сервер вже запущений, це нормально
+- Якщо потрібно перезапустити - знайдіть процес: netstat -ano | findstr :22006
+- Kill процес: taskkill /PID [process_id] /F
+
+ForesightLauncher не підключається:
+1. Перевірте config.json - IP адреси мають бути валідними
+2. Перевірте WR_Log.txt для деталей
+3. Перезапустіть ForesightLauncher.exe
+4. Перевірте що WebSocket сервер працює на порту 22006
+
+Нічого не показується:
+- CS2 має бути запущена
+- ForesightLauncher має бути запущений
+- WebSocket сервер має бути запущений (npm run dev або node ws/app.js)
+- Перевірте консоль браузера (F12) на помилки WebSocket
+
+==============================================
+7. ВАЖЛИВІ ФАЙЛИ ДЛЯ ДЕБАГУ
+==============================================
+
+WR_Log.txt - лог ForesightLauncher:
+- Показує спроби підключення до WebSocket
+- Показує статус читання пам'яті CS2
+- Якщо багато "websocket connection attempt failed" - проблема з config.json або WebSocket сервер не працює
+
+config.json - конфігурація:
+- m_use_localhost: true - використовувати localhost
+- m_local_ip: "127.0.0.1" - локальна IP адреса
+- debug: false - режим дебагу
+
+webapp/src/app.jsx:15 - WebSocket підключення фронтенду:
+- const webSocketURL = `${protocol}//${host}/foresight`;
+- Шлях /foresight має співпадати з сервером
+
+webapp/ws/app.js:17 - WebSocket сервер конфігурація:
+- path: "/foresight" - шлях для WebSocket
+
+usermode/src/dllmain.cpp:160 - ForesightLauncher підключення:
+- std::string url = std::format("ws://{}:22006/foresight", ipv4);
+
+==============================================
+8. НАСТУПНІ КРОКИ / TODO
+==============================================
+
+[ ] Перевірити чи CS2 запущена та радар працює
+[ ] Якщо все працює - протестувати у матчі
+[ ] Якщо не працює - подивитись WR_Log.txt та network connections
+
+ВІДОМІ ПРОБЛЕМИ:
+- CS2.exe не виявляється у tasklist (можливо запущена під іншою назвою або не запущена)
+- WebSocket connections у netstat показують багато CLOSE_WAIT/FIN_WAIT_2 (старі підключення)
+
+==============================================
+9. КОРИСНІ КОМАНДИ
+==============================================
+
+Перевірити WebSocket сервер:
+netstat -ano | findstr :22006
+
+Перевірити CS2 процес:
+tasklist | findstr /i cs2.exe
+
+Перевірити ForesightLauncher процес:
+tasklist | findstr /i Foresight
+
+Запустити dev сервер:
+cd webapp && npm run dev
+
+Зібрати production build:
+cd webapp && npm run build
+
+Переглянути лог ForesightLauncher:
+tail -50 WR_Log.txt
+
+==============================================
+10. КОНТЕКСТ ДЛЯ НАСТУПНОЇ СЕСІЇ
+==============================================
+
+Останній статус (2026-07-05 20:48):
+- Виправили WebSocket path mismatch (app.jsx)
+- Виправили config.json з валідними IP (127.0.0.1)
+- Виправили import WebSocket у production-server.js
+- Фронтенд перезібрано з новим шляхом
+- WebSocket сервер працює (порт 22006)
+- Vite dev server працює (порт 5175)
+- ForesightLauncher перезапущений з новим config
+- WebSocket connections: 8 ESTABLISHED
+
+Проблема яку розглядали:
+Користувач в матчі CS2 але веб-інтерфейс показує "Waiting for match data..."
+
+Можливі причини:
+1. CS2 не виявляється у tasklist (можливо не запущена)
+2. ForesightLauncher не може прочитати пам'ять CS2
+3. Потрібно перевірити чи дані реально передаються
+
+Що перевірити у наступній сесії:
+1. Чи запущена CS2 насправді (інші способи перевірки)
+2. Чи ForesightLauncher успішно підключився після фіксу config
+3. Перевірити нові записи у WR_Log.txt (чи успішні підключення)
+4. Якщо підключення успішні але даних немає - проблема у читанні пам'яті CS2
+
+==============================================

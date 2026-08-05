@@ -1,0 +1,6 @@
+{
+    "m_use_localhost": true,
+    "m_local_ip": "127.0.0.1",
+    "m_public_ip": "127.0.0.1",
+    "debug": true
+}

@@ -1,0 +1,9 @@
+22:55:40 [INFO] found 16 buttons
+22:55:40 [INFO] found 111 interfaces across 31 modules
+22:55:40 [ERROR] outdated pattern: dwPlantedC4
+22:55:40 [ERROR] outdated pattern: dwSensitivity_sensitivity
+22:55:40 [ERROR] outdated pattern: dwNetworkGameClient_isBackgroundMap
+22:55:41 [ERROR] outdated pattern: dwSoundSystem
+22:55:41 [INFO] found 28 offsets across 5 modules
+22:55:41 [INFO] found 3330 classes and 549 enums across 18 modules
+22:55:41 [INFO] analysis completed in 989.29ms
