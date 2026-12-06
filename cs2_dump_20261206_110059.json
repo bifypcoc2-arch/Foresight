@@ -1,0 +1,12 @@
+﻿{
+    "ProcessId":  4120,
+    "Modules":  {
+                    "engine2.dll":  "0x7FFF79360000",
+                    "server.dll":  "0x7FFF5A110000",
+                    "tier0.dll":  "0x7FFF79D70000",
+                    "schemasystem.dll":  "0x7FFF78020000",
+                    "client.dll":  "0x7FFF57770000"
+                },
+    "Timestamp":  "2026-12-06 11:00:59",
+    "ProcessName":  "cs2"
+}
