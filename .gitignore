@@ -5,6 +5,7 @@ webapp/tokens.json
 usermode/packages/
 .vs/
 **/.vs/
+**/obj/
 **/x64/
 **/Debug/
 **/Release/
@@ -18,3 +19,4 @@ usermode/packages/
 .env
 .env.*
 !.env.example
+.aider*
